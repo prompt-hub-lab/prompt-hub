@@ -19,7 +19,13 @@ const {
 
 // Canonical URL calculation
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogpImageURL = new URL(image, Astro.site);
+
+// OGP Image URL calculation (ensuring correct GitHub Pages base path)
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, "");
+const resolvedImagePath = image.startsWith(basePrefix)
+  ? image
+  : `${basePrefix}${image.startsWith("/") ? image : "/" + image}`;
+const ogpImageURL = new URL(resolvedImagePath, Astro.site);
 
 // Placeholder IDs for Google Search Console & GA4
 // Users can set these via environment variables or edit here
