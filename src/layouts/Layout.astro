@@ -20,12 +20,18 @@ const {
 // Canonical URL calculation
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// OGP Image URL calculation (ensuring correct GitHub Pages base path)
+// OGP Image URL calculation (ensuring correct GitHub Pages base path + cache-busting query)
 const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, "");
-const resolvedImagePath = image.startsWith(basePrefix)
+const resolvedImagePath = image.startsWith("http://") || image.startsWith("https://")
   ? image
-  : `${basePrefix}${image.startsWith("/") ? image : "/" + image}`;
-const ogpImageURL = new URL(resolvedImagePath, Astro.site);
+  : image.startsWith(basePrefix)
+    ? image
+    : `${basePrefix}${image.startsWith("/") ? image : "/" + image}`;
+const ogpImageURLObj = new URL(resolvedImagePath, Astro.site);
+if (!ogpImageURLObj.searchParams.has("v")) {
+  ogpImageURLObj.searchParams.set("v", "2");
+}
+const ogpImageURL = ogpImageURLObj.toString();
 
 // Placeholder IDs for Google Search Console & GA4
 // Users can set these via environment variables or edit here
@@ -54,6 +60,9 @@ const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogpImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:site_name" content="PromptHub" />
     <meta property="og:locale" content="ja_JP" />
     {publishedTime && (
@@ -61,11 +70,11 @@ const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
     )}
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogpImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogpImageURL} />
 
     <!-- Google Search Console Verification Placeholder -->
     {GOOGLE_SITE_VERIFICATION && (
