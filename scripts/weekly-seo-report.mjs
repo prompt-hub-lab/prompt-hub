@@ -125,13 +125,18 @@ async function fetchGoogleSearchConsoleData() {
   }
 }
 
-// 3. GA4 note遷移データ取得
-async function fetchGA4NoteClicks() {
+// 3. GA4 トラフィック全体＆note遷移データ取得
+async function fetchGA4Data() {
   if (!GOOGLE_CREDENTIALS_JSON || !GA4_PROPERTY_ID) {
-    console.log('ℹ️ GA4_PROPERTY_ID 未設定');
+    console.log('ℹ️ GOOGLE_APPLICATION_CREDENTIALS_JSON または GA4_PROPERTY_ID 未設定');
     return {
-      noteClicks: 0,
+      activeUsers: null,
+      newUsers: null,
+      pageViews: null,
+      channels: {},
+      noteClicks: null,
       isLive: false,
+      error: 'GA4認証情報未設定',
     };
   }
 
@@ -140,7 +145,36 @@ async function fetchGA4NoteClicks() {
     const credentials = JSON.parse(GOOGLE_CREDENTIALS_JSON);
     const analyticsDataClient = new BetaAnalyticsDataClient({ credentials });
 
-    const [response] = await analyticsDataClient.runReport({
+    // 3-1. チャネル別ユーザー・PV集計（過去7日間）
+    const [trafficRes] = await analyticsDataClient.runReport({
+      property: `properties/${GA4_PROPERTY_ID}`,
+      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'sessionDefaultChannelGroup' }],
+      metrics: [
+        { name: 'activeUsers' },
+        { name: 'newUsers' },
+        { name: 'screenPageViews' },
+      ],
+    });
+
+    let activeUsers = 0;
+    let newUsers = 0;
+    let pageViews = 0;
+    const channels = {};
+
+    for (const row of trafficRes.rows || []) {
+      const ch = row.dimensionValues?.[0]?.value || 'Other';
+      const au = parseInt(row.metricValues?.[0]?.value || '0', 10);
+      const nu = parseInt(row.metricValues?.[1]?.value || '0', 10);
+      const pv = parseInt(row.metricValues?.[2]?.value || '0', 10);
+      activeUsers += au;
+      newUsers += nu;
+      pageViews += pv;
+      channels[ch] = (channels[ch] || 0) + au;
+    }
+
+    // 3-2. note遷移クリック数（cta_noteイベント）
+    const [noteRes] = await analyticsDataClient.runReport({
       property: `properties/${GA4_PROPERTY_ID}`,
       dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
       dimensions: [{ name: 'eventName' }],
@@ -155,16 +189,26 @@ async function fetchGA4NoteClicks() {
       },
     });
 
-    const count = response.rows?.[0]?.metricValues?.[0]?.value || 0;
+    const noteClicks = parseInt(noteRes.rows?.[0]?.metricValues?.[0]?.value || '0', 10);
     return {
-      noteClicks: parseInt(count, 10),
+      activeUsers,
+      newUsers,
+      pageViews,
+      channels,
+      noteClicks,
       isLive: true,
+      error: null,
     };
   } catch (err) {
-    console.warn('⚠️ GA4 APIエラー (フォールバックデータを使用):', err.message);
+    console.warn('⚠️ GA4 APIエラー:', err.message);
     return {
-      noteClicks: 0,
+      activeUsers: null,
+      newUsers: null,
+      pageViews: null,
+      channels: {},
+      noteClicks: null,
       isLive: false,
+      error: err.message,
     };
   }
 }
@@ -303,11 +347,35 @@ async function main() {
   // データの取得・計算
   const articleStats = getArticleStats();
   const gscData = await fetchGoogleSearchConsoleData();
-  const ga4Data = await fetchGA4NoteClicks();
+  const ga4Data = await fetchGA4Data();
+
+  // Fail-Closed: GA4もGSCも両方取得失敗/未連携なら、嘘の「0」レポートは絶対に送信しない
+  if (!gscData.isLive && !ga4Data.isLive) {
+    const alertText = [
+      `⚠️【PromptHub】週次レポート計測エラー（実測値取得不可）`,
+      `期間: ${startDateStr} 〜 ${endDateStr}`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `GA4およびGSCのAPI認証情報が未設定または接続エラーのため、正確な数値が取得できませんでした。`,
+      `（誤った「0件」レポートの配信を防止するため、通常レポート送信を停止しました）`,
+      ``,
+      `■ 確認項目（GitHub Secrets）`,
+      `・GOOGLE_APPLICATION_CREDENTIALS_JSON: ${GOOGLE_CREDENTIALS_JSON ? '設定済' : '未設定'}`,
+      `・GA4_PROPERTY_ID: ${GA4_PROPERTY_ID ? '設定済' : '未設定'}`,
+      `・GA4詳細: ${ga4Data.error || '不明'}`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `・公開記事数（実数）: ${articleStats.count} / ${TARGET_ARTICLES} 本 (${articleStats.progressPercent}%)`,
+    ].join('\n');
+
+    await sendNotification(alertText);
+    console.error('❌ Fail-Closed: GA4/GSC未連携のため通常レポートを中止しました。');
+    process.exit(1);
+  }
+
+  const totalVisits = ga4Data.isLive ? (ga4Data.activeUsers || 0) : (gscData.clicks || 0);
   const analysis = generateAnalysis(
-    gscData.clicks,
-    gscData.impressions,
-    ga4Data.noteClicks,
+    totalVisits,
+    gscData.isLive ? gscData.impressions : 0,
+    ga4Data.isLive ? (ga4Data.noteClicks || 0) : 0,
     articleStats.count
   );
 
@@ -315,7 +383,14 @@ async function main() {
   const kw2 = gscData.topKeywords[1] ? `「${gscData.topKeywords[1]}」` : '';
   const kwDisplay = [kw1, kw2].filter(Boolean).join(' ');
 
-  // スマホLINE画面で一目瞭然のダッシュボード形式
+  const channelSummary = ga4Data.isLive
+    ? Object.entries(ga4Data.channels)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(' / ') || '計測データなし'
+    : 'GA4未連携';
+
+  // スマホLINE画面で一目瞭然のダッシュボード形式（実測値のみ表示）
   const reportLines = [
     `📈【PromptHub】週次経営ダッシュボード`,
     `期間: ${startDateStr} 〜 ${endDateStr}`,
@@ -324,10 +399,22 @@ async function main() {
     `・公開記事数: ${articleStats.count} / ${TARGET_ARTICLES} 本 (${articleStats.progressPercent}%)`,
     `・目標会員数: 100名体制に向け稼働中`,
     ``,
-    `■ 2. 先週のトラフィック実績`,
-    `・Google検索流入: ${gscData.clicks} clicks (表示: ${gscData.impressions}回)`,
-    `・注目検索クエリ: ${kwDisplay}`,
-    `・note成約導線遷移: ${ga4Data.noteClicks} 回 (遷移率: ${analysis.cvr}%)`,
+    `■ 2. 先週のトラフィック実績（本番API実測値）`,
+    ga4Data.isLive
+      ? `・GA4 訪問者 / PV: ${ga4Data.activeUsers}人 (新規${ga4Data.newUsers}) / ${ga4Data.pageViews} PV`
+      : `・GA4 訪問者 / PV: 未連携のため計測不可`,
+    ga4Data.isLive
+      ? `・流入チャネル内訳: ${channelSummary}`
+      : `・流入チャネル内訳: 未連携のため計測不可`,
+    gscData.isLive
+      ? `・Google検索流入: ${gscData.clicks} clicks (表示: ${gscData.impressions}回)`
+      : `・Google検索流入: GSC未連携のため計測不可`,
+    gscData.isLive
+      ? `・注目検索クエリ: ${kwDisplay}`
+      : `・注目検索クエリ: GSC未連携のため計測不可`,
+    ga4Data.isLive
+      ? `・note成約導線遷移: ${ga4Data.noteClicks} 回 (遷移率: ${analysis.cvr}%)`
+      : `・note成約導線遷移: GA4未連携のため計測不可`,
     ``,
     `■ 3. 週次ボトルネック分析`,
     `⚠️ ${analysis.bottleneck}`,
@@ -336,7 +423,6 @@ async function main() {
     `🎯 ${analysis.actionPlan}`,
     `━━━━━━━━━━━━━━━━━━━━`,
     `💡 メディアURL: ${SITE_URL}`,
-    !gscData.isLive ? `(※API未連携時はサンプル試算値を表示中)` : `(※本番API実測値)`,
   ];
 
   const reportText = reportLines.join('\n');
