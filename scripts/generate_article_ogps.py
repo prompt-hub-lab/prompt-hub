@@ -4,6 +4,7 @@ scripts/generate_article_ogps.py
 各プロンプト記事ごとの専用OGP・X添付用サムネイル（1200x630 PNG）を自動生成する。
 """
 import re
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -12,8 +13,22 @@ PROMPTS_DIR = BASE_DIR / "src" / "content" / "prompts"
 OUT_DIR = BASE_DIR / "public" / "ogp"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-FONT_BOLD = "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc"
-FONT_MED = "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
+def _find_font(candidates):
+    for p in candidates:
+        if Path(p).exists():
+            return p
+    raise FileNotFoundError(f"日本語フォントが見つかりません: {candidates}")
+
+# macOS（ローカル）とUbuntu（GitHub Actions: fonts-noto-cjk）の両対応
+FONT_BOLD = _find_font([
+    "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+])
+FONT_MED = _find_font([
+    "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+])
 
 CAT_COLORS = {
     "SEO・ブログ": (16, 185, 129),        # Emerald
@@ -88,7 +103,7 @@ def generate_card(slug: str, title: str, category: str, time_saved: str):
 
     # Footer left: Time saved
     if time_saved:
-        draw.text((84, 515), f"⚡ 時短効果: {time_saved}", font=font_meta, fill=(148, 163, 184))
+        draw.text((84, 515), f"時短効果: {time_saved}", font=font_meta, fill=(148, 163, 184))
 
     # Footer right: Brand
     brand_text = "PromptHub Lab"
@@ -101,11 +116,17 @@ def generate_card(slug: str, title: str, category: str, time_saved: str):
     return out_path
 
 def main():
+    force = "--force" in sys.argv
     files = sorted(PROMPTS_DIR.glob("*.md"))
     count = 0
+    skipped = 0
     for f in files:
-        raw = f.read_text(encoding="utf-8")
         slug = f.stem
+        # 既存画像は作り直さない（見た目の統一・不要な差分防止）。強制再生成は --force
+        if not force and (OUT_DIR / f"{slug}.png").exists():
+            skipped += 1
+            continue
+        raw = f.read_text(encoding="utf-8")
         t_m = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', raw, re.M)
         c_m = re.search(r'^category:\s*["\']?(.+?)["\']?\s*$', raw, re.M)
         s_m = re.search(r'^timeSaved:\s*["\']?(.+?)["\']?\s*$', raw, re.M)
@@ -114,7 +135,7 @@ def main():
         time_saved = s_m.group(1) if s_m else ""
         generate_card(slug, title, category, time_saved)
         count += 1
-    print(f"Generated {count} per-article OGP thumbnails in {OUT_DIR}")
+    print(f"Generated {count} new OGP thumbnails (skipped {skipped} existing) in {OUT_DIR}")
 
 if __name__ == "__main__":
     main()
