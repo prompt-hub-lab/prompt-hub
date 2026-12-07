@@ -29,6 +29,8 @@ jobs:
         run: npm ci
 
       - name: Run prompt generation script
+        env:
+          MAX_NEW_ARTICLES: "10"
         run: node scripts/auto-generate-prompts.mjs
 
       - name: Sync Prompts to Notion Database
