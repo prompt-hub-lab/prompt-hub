@@ -27,6 +27,7 @@ promptText: |
   ■ 見積もり根拠の説明文（メール送付用）
   ■ 予算調整の選択肢（松竹梅）
   ■ 想定される質問と回答
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

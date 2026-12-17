@@ -26,6 +26,7 @@ promptText: |
   ■ 見積項目一覧（工程別・表形式）
   ■ 抜け漏れ注意項目
   ■ 見積書に書くべき注記文の提案
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

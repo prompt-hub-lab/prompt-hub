@@ -28,6 +28,7 @@ promptText: |
   ■ 指示の分解と解釈
   ■ すぐ着手できる作業リスト
   ■ クライアントへの確認質問（そのまま送れる文面）
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

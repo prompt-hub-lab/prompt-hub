@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "ネタ出し時間 85%削減"
 pubDate: 2026-03-11
-noteUrl: "https://note.com/example/sns-viral-framework"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは月間1000万インプレッションを獲得するSNSグロースハッカーです。
   以下の「投稿のメインテーマ」と「伝えたいコアメッセージ」をもとに、

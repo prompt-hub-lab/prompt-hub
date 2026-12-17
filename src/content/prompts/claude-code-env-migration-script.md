@@ -5,7 +5,7 @@ category: "Claude Code自動化"
 targetModel: "Claude Code"
 timeSaved: "マイグレーション調査 4時間 → 15分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはフレームワークのマイグレーションと依存関係解決のエキスパートです。
   プロジェクトの `package.json`、`tsconfig.json`、および最新のビルドログを分析し、

@@ -5,7 +5,7 @@ category: "Claude Code自動化"
 targetModel: "Claude Code / Claude 3.7 Sonnet"
 timeSaved: "議事録まとめ 45分 → 2分"
 pubDate: 2026-03-22
-noteUrl: "https://note.com/example/claude-code-markdown-formatter"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは卓越した情報整理力を持つシニアプロジェクトマネージャーです。
   以下の「ミーティングの走り書きメモ・未整理テキスト」を解析し、

@@ -27,6 +27,7 @@ promptText: |
   ■ アンケート設問一式（設問文・選択肢・用途）
   ■ 依頼文の提案
   ■ 集計時に見るべきクロス集計の観点
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

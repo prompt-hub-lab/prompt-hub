@@ -28,6 +28,7 @@ promptText: |
   ■ 質問一式（流れと狙い付き）
   ■ 事前案内文
   ■ 事例記事の構成案
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

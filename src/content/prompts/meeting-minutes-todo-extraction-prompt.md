@@ -24,6 +24,7 @@ promptText: |
   ■ ToDo一覧（表形式）
   ■ 保留事項
   ■ 確認が必要な事項
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

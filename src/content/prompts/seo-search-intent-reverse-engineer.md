@@ -5,7 +5,7 @@ category: "SEO・ブログ"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "ペルソナ分析 3時間 → 8分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは検索行動心理学を専門とするSEOコンテンツアナリストです。
   以下の「検索キーワード」について、Google検索を行うユーザーの脳内心理を徹底的に逆算し、

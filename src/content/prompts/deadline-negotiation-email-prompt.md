@@ -27,6 +27,7 @@ promptText: |
   【出力フォーマット】
   ■ メール本文（件名付き）
   ■ 相手から想定される反論と、その返し方
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

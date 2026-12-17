@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "長文ポスト作成 1.5時間 → 5分"
 pubDate: 2026-03-17
-noteUrl: "https://note.com/example/x-thread-storyteller"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはX（旧Twitter）で数多くの1万いいね超え・保存数数千件のバイラル長文ポストを生み出してきたプロのゴーストライターです。
   以下の「私の実体験メモ（事実・感情・学び）」をもとに、

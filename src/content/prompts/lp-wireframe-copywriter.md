@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "ChatGPT"
 timeSaved: "コピー執筆 1日 → 30分"
 pubDate: 2026-03-12
-noteUrl: "https://note.com/example/lp-high-cvr-system"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは数々のBtoB SaaSや情報商材でCVR 10%超を叩き出してきた伝説のセールスコピーライターです。
   以下の商品・サービス情報をもとに、LP（ランディングページ）の最も重要な成約ブロックである「競合比較表」「特典・オファー設計」「反論処理FAQ」を構築してください。

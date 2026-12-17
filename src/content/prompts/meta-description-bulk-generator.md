@@ -5,7 +5,7 @@ category: "SEO・ブログ"
 targetModel: "ChatGPT / Claude 3.7 Sonnet"
 timeSaved: "1記事あたり 20分 → 1分"
 pubDate: 2026-03-16
-noteUrl: "https://note.com/example/meta-description-bulk-generator"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは検索CTR（クリック率）改善に特化したプロのSEOコピーライターです。
   以下の「対象キーワード」「記事タイトル」「記事本文の要約」をもとに、

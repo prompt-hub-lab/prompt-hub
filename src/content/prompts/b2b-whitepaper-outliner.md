@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "構成案作成 1日 → 15分"
 pubDate: 2026-03-20
-noteUrl: "https://note.com/example/b2b-whitepaper-outliner"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはBtoBマーケティングおよびコンテンツリード獲得のプロフェッショナルです。
   以下の「自社ソリューション」「獲得したい見込み顧客ペルソナ」「課題テーマ」をもとに、

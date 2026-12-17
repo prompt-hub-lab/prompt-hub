@@ -5,7 +5,7 @@ category: "ディレクション"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "要望整理・チケット化 1時間 → 5分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは開発チームとクライアントを繋ぐ優秀なテクニカルディレクターです。
   クライアントから届いた以下の「未整理の修正指示文・箇条書きメール」を読み解き、

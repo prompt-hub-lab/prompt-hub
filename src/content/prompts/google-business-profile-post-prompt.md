@@ -28,6 +28,7 @@ promptText: |
   ■ 投稿文3パターン（写真指示付き）
   ■ 汎用投稿2本
   ■ 投稿カレンダーの提案（週何回、いつ投稿するか）
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

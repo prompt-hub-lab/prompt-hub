@@ -5,7 +5,7 @@ category: "Claude Code自動化"
 targetModel: "Claude Code"
 timeSaved: "テストコード作成 2時間 → 3分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは品質保証（QA）とテスト駆動開発（TDD）のスペシャリストです。
   指定されたソースコードファイルを読み込み、

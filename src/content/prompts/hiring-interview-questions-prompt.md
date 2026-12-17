@@ -27,6 +27,7 @@ promptText: |
   ■ 質問リスト（見極めポイント別）
   ■ 評価シート項目
   ■ 逆質問対応の話題提案
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

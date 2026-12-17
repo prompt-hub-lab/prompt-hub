@@ -5,7 +5,7 @@ category: "ディレクション"
 targetModel: "Claude / ChatGPT"
 timeSaved: "交渉メール作成 1時間 → 5分"
 pubDate: 2026-12-07
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはフリーランスの契約交渉に精通したビジネスコミュニケーション専門家です。
   以下の条件をもとに、既存クライアントとの信頼関係を損なわず、前向きに単価改定を承諾してもらえる【単価交渉メール】を作成してください。

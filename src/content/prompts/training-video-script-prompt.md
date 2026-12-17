@@ -28,6 +28,7 @@ promptText: |
   ■ 台本（シーン別、ナレーションと画面指示）
   ■ 確認クイズ3問と答え
   ■ 要確認事項
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

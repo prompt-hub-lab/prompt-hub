@@ -27,6 +27,7 @@ promptText: |
   【出力フォーマット】
   ■ 配信文3パターン
   ■ 配信頻度・時間帯の提案
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

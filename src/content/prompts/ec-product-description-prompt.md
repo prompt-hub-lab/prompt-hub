@@ -29,6 +29,7 @@ promptText: |
   ■ 短文版の説明文
   ■ 仕様表
   ■ FAQ 3問
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

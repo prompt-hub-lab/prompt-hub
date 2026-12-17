@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "ChatGPT o3-mini / Claude 3.7 Sonnet"
 timeSaved: "投稿企画・構成 2時間 → 8分"
 pubDate: 2026-03-18
-noteUrl: "https://note.com/example/insta-carousel-script-creator"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはInstagram運用のトップマーケター兼クリエイティブディレクターです。
   以下の「発信テーマ」「ターゲット」「提供価値」をもとに、

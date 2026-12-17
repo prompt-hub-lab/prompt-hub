@@ -5,7 +5,7 @@ category: "SEO・ブログ"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "内部リンク精査 2時間 → 10分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはトピッククラスターモデルに精通したシニアSEOコンサルタントです。
   以下の「ピラー記事（親記事）」と「クラスター記事群（子記事一覧）」を分析し、

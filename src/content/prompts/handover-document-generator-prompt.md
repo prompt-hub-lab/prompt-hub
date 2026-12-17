@@ -26,6 +26,7 @@ promptText: |
   ■ 引き継ぎドキュメント本文
   ■ 要確認事項リスト
   ■ 並行作業スケジュール案
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

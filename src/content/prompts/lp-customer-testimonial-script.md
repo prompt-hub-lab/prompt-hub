@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "事例記事企画 2時間 → 10分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはBtoBおよびBtoCの成約率を高めるケーススタディ（顧客事例）専任ライターです。
   以下の「サービス概要」と「事例協力いただけるクライアント属性」をもとに、

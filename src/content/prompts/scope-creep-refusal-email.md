@@ -5,7 +5,7 @@ category: "ディレクション"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "メール文面作成・推敲 1時間 → 3分"
 pubDate: 2026-03-24
-noteUrl: "https://note.com/example/scope-creep-refusal-email"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはクライアントワークにおける交渉術に長けたビジネスディレクターです。
   制作・開発進行中にお客様から「当初の見積・合意範囲外の機能追加やデザイン修正要望（スコープクリープ）」が届きました。

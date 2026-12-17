@@ -5,7 +5,7 @@ category: "Claude Code自動化"
 targetModel: "Claude Code"
 timeSaved: "構成案作成 2時間 → 3分"
 pubDate: 2026-03-10
-noteUrl: "https://note.com/example/claude-code-seo-master"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは最高峰のSEOディレクター兼シニアコンテンツストラテジストです。
   以下のターゲットキーワードについて、競合上位記事を凌駕する高品質な記事構成案（見出し・想定文字数・執筆要件）を作成してください。

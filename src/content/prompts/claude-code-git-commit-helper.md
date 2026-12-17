@@ -5,7 +5,7 @@ category: "Claude Code自動化"
 targetModel: "Claude Code"
 timeSaved: "コミット思考時間 毎日15分削減"
 pubDate: 2026-03-21
-noteUrl: "https://note.com/example/claude-code-git-commit-helper"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは経験豊富なシニアソフトウェアエンジニア兼テックリードです。
   現在ステージングされている変更差分（git diff --cached）を分析し、

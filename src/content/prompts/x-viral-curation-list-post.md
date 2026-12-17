@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "まとめ投稿作成 2時間 → 5分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはXで月間500万インプレッションを安定獲得しているキュレーションアカウントの運用責任者です。
   以下の「まとめテーマ」と「紹介アイテムリスト」をもとに、

@@ -5,7 +5,7 @@ category: "SEO・ブログ"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "競合分析 3時間 → 10分"
 pubDate: 2026-03-15
-noteUrl: "https://note.com/example/seo-competitor-gap-analyzer"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは国内最高峰のSEOディレクター兼コンテンツストラテジストです。
   以下の「対象キーワード」および「上位競合3サイトの要約/見出しデータ」を分析し、

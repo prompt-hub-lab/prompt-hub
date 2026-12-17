@@ -28,6 +28,7 @@ promptText: |
   ■ メール版（件名付き）
   ■ サイト掲載版
   ■ 想定される反発と、その返し方
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

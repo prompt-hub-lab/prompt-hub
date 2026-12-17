@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "ChatGPT / Claude"
 timeSaved: "FVコピー案出し 3時間 → 10分"
 pubDate: 2026-12-07
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは成約率（CVR）改善を専門とするセールスコピーライターです。
   以下の商品情報をもとに、訪問者が3秒で「自分のためのページだ」と確信する【LPファーストビュー（FV）構成案】を5パターン作成してください。

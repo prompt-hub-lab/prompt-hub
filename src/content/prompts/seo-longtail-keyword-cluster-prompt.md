@@ -5,7 +5,7 @@ category: "SEO・ブログ"
 targetModel: "Claude / ChatGPT"
 timeSaved: "KWリサーチ 3時間 → 10分"
 pubDate: 2026-12-14
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは新規メディアの立ち上げを専門とするSEOストラテジストです。
   ドメインパワーが弱い初期フェーズのサイトでも検索上位を狙える【3〜4語の複合ロングテールキーワード】を20個抽出し、優先順位を付けてください。

@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "Claude 3.7 Sonnet"
 timeSaved: "ネタ出し・推敲 40分 → 3分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはThreads（スレッズ）のアルゴリズムとユーザー心理を熟知したSNSストラテジストです。
   以下の「仕事や生活で感じたモヤモヤ・本音」をもとに、

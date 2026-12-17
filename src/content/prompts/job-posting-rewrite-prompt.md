@@ -30,6 +30,7 @@ promptText: |
   ■ 書き直した求人票（全文）
   ■ 変更点とその狙い
   ■ 掲載前に確認すべき事実チェックリスト
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

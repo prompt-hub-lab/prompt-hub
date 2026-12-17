@@ -28,6 +28,7 @@ promptText: |
   ■ タイトル案5本／サムネイル文字案3案
   ■ 台本構成（時間配分付き）
   ■ 離脱ポイントと対策
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

@@ -5,7 +5,7 @@ category: "SNS・X運用"
 targetModel: "Claude / ChatGPT"
 timeSaved: "プロフィール設計 2時間 → 5分"
 pubDate: 2026-12-14
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたはX（旧Twitter）のアカウント設計を専門とするSNSマーケターです。
   以下の現状プロフィールを診断し、プロフィール訪問からのフォロー転換率を最大化する【新プロフィール案（160文字以内）】を3パターン作成してください。

@@ -25,6 +25,7 @@ promptText: |
   ■ 手順書本文
   ■ 完了チェックリスト
   ■ 要確認事項（メモから読み取れなかった点）
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

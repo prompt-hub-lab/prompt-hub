@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "キャッチコピー考案 3時間 → 10分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは数多くのLPでファーストビュー改善を行ってきたABテスト専門のコピーライターです。
   以下の商品・サービス情報をもとに、

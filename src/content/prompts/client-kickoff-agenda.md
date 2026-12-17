@@ -5,7 +5,7 @@ category: "ディレクション"
 targetModel: "ChatGPT / Claude 3.7 Sonnet"
 timeSaved: "キックオフ準備 1.5時間 → 10分"
 pubDate: 2026-03-23
-noteUrl: "https://note.com/example/client-kickoff-agenda"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは経験15年のシニアWebディレクター兼プロジェクトマネージャーです。
   以下の「案件概要」「クライアントの業界」「サイトの目的」をもとに、

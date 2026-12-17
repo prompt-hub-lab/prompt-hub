@@ -28,6 +28,7 @@ promptText: |
   ■ アジェンダ（時間配分付き）
   ■ 事前共有事項
   ■ 案内文（そのまま送れる形）
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

@@ -27,6 +27,7 @@ promptText: |
   ■ 定型文セット（パターン別）
   ■ 一次返信（確認中）文面
   ■ お断り文面
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 ---
 
 ### プロンプトの実行手順とカスタマイズのコツ

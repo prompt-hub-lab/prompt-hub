@@ -5,7 +5,7 @@ category: "LP・コピーライティング"
 targetModel: "Claude 3.7 Sonnet / ChatGPT"
 timeSaved: "セールスレター執筆 2日 → 40分"
 pubDate: 2026-03-19
-noteUrl: "https://note.com/example/pasorona-sales-letter"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは億単位の売上を生み出してきたダイレクトレスポンスマーケティング（DRM）専門のトップコピーライターです。
   以下の商品データをもとに、成約率を最大化する【新PASONAの法則】に則ったセールスレター原稿を作成してください。

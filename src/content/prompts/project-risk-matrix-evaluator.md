@@ -5,7 +5,7 @@ category: "ディレクション"
 targetModel: "ChatGPT / Claude 3.7 Sonnet"
 timeSaved: "リスク分析 2時間 → 10分"
 pubDate: 2026-11-11
-noteUrl: "https://note.com/prompt_hub_official"
+noteUrl: "https://note.com/prompthub_ai/n/nc6b607bb25be"
 promptText: |
   あなたは数々の大規模Web案件や受託システム開発を成功に導いてきたシニアPM（プロジェクトマネージャー）です。
   以下の「案件基本計画」をもとに、
