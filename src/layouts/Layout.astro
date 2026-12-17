@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "WEB制作・マーケティング・SNS運用者向け。ワンクリックでコピペして業務を激変させる実戦AIプロンプト集。",
+  description = "WEB制作・マーケティング・SNS運用の実務にそのまま使える日本語プロンプト集。ワンクリックでコピペして、修正指示の整理やLPコピー作成などの繰り返し業務を自動化できます。",
   image = "/ogp-default.png",
   type = "website",
   publishedTime,
@@ -63,7 +63,7 @@ const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:site_name" content="PromptHub" />
+    <meta property="og:site_name" content="PromptHub Lab" />
     <meta property="og:locale" content="ja_JP" />
     {publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
@@ -114,7 +114,7 @@ const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
             <Terminal class="w-5 h-5 text-white" />
           </div>
           <div>
-            <span class="text-lg font-extrabold tracking-tight text-white group-hover:text-brand-300 transition-colors">PromptHub</span>
+            <span class="text-lg font-extrabold tracking-tight text-white group-hover:text-brand-300 transition-colors">PromptHub Lab</span>
             <span class="text-xs ml-1.5 px-2 py-0.5 rounded font-mono bg-brand-500/10 text-brand-400 border border-brand-500/20 hidden sm:inline">PROMPT MEDIA</span>
           </div>
         </a>
@@ -152,11 +152,11 @@ const GA4_MEASUREMENT_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
           <div class="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white">
             <Terminal class="w-3.5 h-3.5 text-white" />
           </div>
-          <span class="font-bold text-slate-300 text-sm">PromptHub</span>
-          <span>— AI業務自動化プロンプト配布メディア</span>
+          <span class="font-bold text-slate-300 text-sm">PromptHub Lab</span>
+          <span>— 実務特化の日本語プロンプト集</span>
         </div>
         <p class="text-center md:text-right">
-          © {new Date().getFullYear()} PromptHub. All rights reserved. 業務効率化・自動化のための実践ナレッジ
+          © {new Date().getFullYear()} PromptHub Lab. All rights reserved. 業務効率化・自動化のための実践ナレッジ
         </p>
       </div>
     </footer>

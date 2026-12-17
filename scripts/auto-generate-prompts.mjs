@@ -248,6 +248,19 @@ async function generateWeeklySeoPrompts() {
 - **Before（よくある失敗例）**: ${item.beforeExample}
 - **After（プロンプト適用後）**: ${item.afterExample}
 
+## 使い方の手順
+
+1. 上のプロンプトをワンクリックでコピーし、ChatGPTまたはClaudeに貼り付けます。
+2. 角括弧で示した入力項目に、自分の案件の具体情報を入れます。数字、期限、相手の立場を1つでも入れると出力の精度が上がります。
+3. 出力されたたたき台を確認し、固有名詞と過去のやり取りを自分の言葉で2割ほど直してから使います。
+4. 期待と違う出力が出たら、不足している前提条件を1行追加して再生成します。最初から書き直すより速く仕上がります。
+
+## よくある失敗パターンと対処
+
+- 入力情報が抽象的で、一般論しか返ってこない場合は、対象読者と目的を1行ずつ追加してください。
+- 出力が長すぎる場合は、文字数や項目数の上限を指定して再生成してください。
+- トーンが合わない場合は、過去に自分が書いた文章を1つ例として添えると寄せられます。
+
 ## 出力精度を上げる3つのコツ
 
 1. **具体的な数字を入れる**: 期間・金額・実績などの一次情報を1つでも入れると、AIの出力が一気に実務品質へ跳ね上がります。
@@ -262,7 +275,7 @@ category: "${item.category}"
 targetModel: "${item.targetModel}"
 timeSaved: "${item.timeSaved}"
 pubDate: ${dateStr}
-noteUrl: "${item.noteUrl || 'https://note.com/prompt_hub_official'}"
+noteUrl: "${item.noteUrl || 'https://note.com/prompthub_ai/n/nc6b607bb25be'}"
 promptText: |
 ${item.promptText.split('\n').map((line) => '  ' + line).join('\n')}
 ---
